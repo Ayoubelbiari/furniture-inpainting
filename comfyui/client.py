@@ -32,3 +32,10 @@ class ComfyClient:
                 return job["outputs"]
             time.sleep(1)
         raise TimeoutError(f"no result after {timeout}s")
+
+    def run(self, workflow, timeout=1800):
+        outputs = self.wait(self.queue(workflow), timeout)
+        image = outputs["save"]["images"][0]
+        r = requests.get(f"{self.url}/view", params=image, timeout=60)
+        r.raise_for_status()
+        return r.content
