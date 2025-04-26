@@ -1,0 +1,4 @@
+{
+  "sd15-inpaint": {"workflow": "checkpoint", "file": "sd-v1-5-inpainting.ckpt", "size": 512},
+  "sdxl": {"workflow": "checkpoint", "file": "sd_xl_base_1.0.safetensors", "size": 1024}
+}
