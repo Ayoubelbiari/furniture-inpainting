@@ -1,4 +1,6 @@
 {
   "sd15-inpaint": {"workflow": "checkpoint", "file": "sd-v1-5-inpainting.ckpt", "size": 512},
-  "sdxl": {"workflow": "checkpoint", "file": "sd_xl_base_1.0.safetensors", "size": 1024}
+  "sdxl": {"workflow": "checkpoint", "file": "sd_xl_base_1.0.safetensors", "size": 1024},
+  "sd3.5-medium": {"workflow": "checkpoint", "file": "sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors", "size": 1024, "cfg": 4.5},
+  "sd3.5-large": {"workflow": "checkpoint", "file": "sd3.5_large_fp8_scaled.safetensors", "size": 1024, "cfg": 4.5}
 }

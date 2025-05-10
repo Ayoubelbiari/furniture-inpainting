@@ -29,7 +29,7 @@ def build(model, image, mask, prompt, seed, steps=None, cfg=None):
     sampler = workflow["sampler"]["inputs"]
     sampler["seed"] = seed
     sampler["steps"] = steps or sampler["steps"]
-    sampler["cfg"] = cfg or sampler["cfg"]
+    sampler["cfg"] = cfg or config.get("cfg", sampler["cfg"])
     return workflow
 
 
