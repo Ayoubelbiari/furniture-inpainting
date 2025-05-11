@@ -22,7 +22,8 @@ def fit(size, target):
 def build(model, image, mask, prompt, seed, steps=None, cfg=None):
     config = MODELS[model]
     workflow = json.loads((HERE / "workflows" / f"{config['workflow']}.json").read_text())
-    workflow["model"]["inputs"]["ckpt_name"] = config["file"]
+    key = "unet_name" if config["workflow"] == "flux_fill" else "ckpt_name"
+    workflow["model"]["inputs"][key] = config["file"]
     workflow["image"]["inputs"]["image"] = image
     workflow["mask"]["inputs"]["image"] = mask
     workflow["prompt"]["inputs"]["text"] = prompt
